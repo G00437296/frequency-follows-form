@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enclosure Wave Explorer | Frequency Follows Form</title>
+<style>
+:root{--ivory:#f6f1e7;--paper:#fffdf8;--brown:#594334;--walnut:#8c6748;--line:#d6c9b8;--muted:#847567;--rust:#bb4b46;--teal:#458d92}*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--brown);font-family:Georgia,'Times New Roman',serif}header{border-bottom:1px solid var(--line);padding:24px max(5vw,20px)}.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--walnut)}h1{font-size:clamp(34px,5vw,60px);font-weight:normal;letter-spacing:-.03em;margin:12px 0 7px}main{max-width:1450px;margin:auto;padding:28px 20px 34px}.legend{display:flex;gap:22px;flex-wrap:wrap;font:11px/1.4 Arial,sans-serif;color:var(--muted);margin:0 0 18px}.key{display:inline-block;width:22px;border-top:3px solid var(--teal);margin-right:7px;vertical-align:middle}.key.red{border-color:var(--rust)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.panel{background:var(--paper);border:1px solid var(--line);min-width:0}.panel-top{padding:21px 19px 13px}.index{font:700 10px Arial,sans-serif;color:var(--walnut);letter-spacing:.2em}.panel h2{font-size:clamp(22px,2.2vw,29px);font-weight:normal;margin:9px 0 6px}.caption{font:12px/1.5 Arial,sans-serif;color:var(--muted);min-height:38px;margin:0}.viewport{padding:0 12px}.draw{position:relative;background:#eee7db;border:1px solid #e6d9c8;aspect-ratio:1/1;overflow:hidden}.draw canvas{display:block;width:100%;height:100%}.tag{position:absolute;top:10px;left:11px;font:700 9px Arial,sans-serif;letter-spacing:.15em;color:var(--brown);opacity:.8;pointer-events:none}.ctl{padding:20px 19px 24px}.readout{display:flex;align-items:baseline;justify-content:space-between;font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}.value{font:normal 27px Georgia,serif;color:var(--walnut)}input[type=range]{width:100%;accent-color:var(--walnut);cursor:pointer;height:28px}.ends{display:flex;justify-content:space-between;font:10px Arial,sans-serif;color:var(--muted)}.buttons{display:flex;gap:8px;margin-top:16px}button{background:transparent;border:1px solid var(--walnut);border-radius:0;color:var(--brown);font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:10px 12px;cursor:pointer}button:hover,button:focus-visible{background:var(--brown);color:var(--paper)}.buttons button{flex:1}footer{font:10px Arial,sans-serif;letter-spacing:.15em;color:var(--muted);padding:0 20px 28px;text-align:right}@media(max-width:1050px){.grid{grid-template-columns:1fr}.panel{max-width:730px;margin:auto;width:100%}.draw{aspect-ratio:1.55}.caption{min-height:0}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}</style></head>
+<body><header><div class="eyebrow">Frequency Follows Form · Interactive Demonstration</div><h1>Enclosure Wave Explorer</h1></header>
+<main><div class="legend"><span><i class="key"></i>Illustrated wave path</span><span><i class="key red"></i>Moving wavefront-tip contact</span></div><div class="grid">
+<section class="panel" data-kind="rect"><div class="panel-top"><span class="index">01 / CONTROL</span><h2>Rectilinear</h2><p class="caption">Flat walls produce comparatively regular, specular reflection paths.</p></div><div class="viewport"><div class="draw"><span class="tag">TOP-DOWN SECTION · SCHEMATIC</span><canvas role="img" aria-label="Five adjustable sound paths reflecting around a rectilinear enclosure"></canvas></div></div><div class="ctl"><div class="readout"><label for="s-rect">Wave travel</label><output class="value" id="o-rect">0%</output></div><input id="s-rect" type="range" min="0" max="100" value="0" step="1"><div class="ends"><span>Driver</span><span>Multiple reflections</span></div><div class="buttons"><button class="play" type="button">Play</button><button class="reset" type="button">Reset</button></div></div></section>
+<section class="panel" data-kind="gyroid"><div class="panel-top"><span class="index">02 / INTERNAL LATTICE</span><h2>Gyroid-inspired</h2><p class="caption">A gyroid level-set cross-section illustrates an interconnected internal structure.</p></div><div class="viewport"><div class="draw"><span class="tag">TOP-DOWN SECTION · SCHEMATIC</span><canvas role="img" aria-label="Five adjustable sound paths reflecting around a stylised gyroid lattice"></canvas></div></div><div class="ctl"><div class="readout"><label for="s-gyroid">Wave travel</label><output class="value" id="o-gyroid">0%</output></div><input id="s-gyroid" type="range" min="0" max="100" value="0" step="1"><div class="ends"><span>Driver</span><span>Multiple reflections</span></div><div class="buttons"><button class="play" type="button">Play</button><button class="reset" type="button">Reset</button></div></div></section>
+<section class="panel" data-kind="wave"><div class="panel-top"><span class="index">03 / PROFILED WALLS</span><h2>Fine toothed pattern</h2><p class="caption">Deep, closely spaced ridges across the rear and side walls redirect reflections.</p></div><div class="viewport"><div class="draw"><span class="tag">TOP-DOWN SECTION · SCHEMATIC</span><canvas role="img" aria-label="Five adjustable sound paths reflecting from fine toothed walls"></canvas></div></div><div class="ctl"><div class="readout"><label for="s-wave">Wave travel</label><output class="value" id="o-wave">0%</output></div><input id="s-wave" type="range" min="0" max="100" value="0" step="1"><div class="ends"><span>Driver</span><span>Multiple reflections</span></div><div class="buttons"><button class="play" type="button">Play</button><button class="reset" type="button">Reset</button></div></div></section>
+</div></main><footer>FREQUENCY FOLLOWS FORM</footer>
+<script>
+(()=>{'use strict';
+const B={l:.105,r:.924,t:.126,b:.915};const PI=Math.PI;
+const panels=[...document.querySelectorAll('.panel')].map(el=>({el,kind:el.dataset.kind,canvas:el.querySelector('canvas'),ctx:el.querySelector('canvas').getContext('2d'),slider:el.querySelector('input'),out:el.querySelector('output'),play:el.querySelector('.play'),playing:false,progress:0,rays:[],crossings:[],last:0,W:0,H:0}));
+// Deep, tightly spaced teeth fade smoothly to the meeting corners, so walls join without abrupt phase jumps.
+function smoothstep(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
+function teeth(t,count){const edge=.075;const envelope=smoothstep(t/edge)*smoothstep((1-t)/edge);const wave=Math.pow((1-Math.cos(2*PI*count*t))*.5,.63);return envelope*wave}
+function gtop(x){const t=(x-B.l)/(B.r-B.l);return B.t+.064*teeth(t,17)}
+function gbottom(x){const t=(B.r-x)/(B.r-B.l);return B.b-.064*teeth(t,17)}
+function gback(y){const t=(y-B.t)/(B.b-B.t);return B.r-.068*teeth(t,16)}
+// Fixed-Z cross-section of a triply periodic gyroid level-set: sin(X)cos(Y) + sin(Y)cos(Z) + sin(Z)cos(X).
+function gyroidValue(x,y){const X=(x-.30)*20,Y=(y-.19)*19,Z=1.05;return Math.sin(X)*Math.cos(Y)+Math.sin(Y)*Math.cos(Z)+Math.sin(Z)*Math.cos(X)}
+function signedDistance(x,y,kind){let d=Math.min(x-B.l,B.r-x,y-B.t,B.b-y);if(kind==='wave')d=Math.min(x-B.l,gback(y)-x,y-gtop(x),gbottom(x)-y);if(kind==='gyroid' && x>.3&&x<.90&&y>.19&&y<.85){let field=(.64-Math.abs(gyroidValue(x,y)))/40;d=Math.min(d,field)}return d}
+function normal(x,y,kind){const e=.0007;let nx=signedDistance(x+e,y,kind)-signedDistance(x-e,y,kind),ny=signedDistance(x,y+e,kind)-signedDistance(x,y-e,kind);let n=Math.hypot(nx,ny)||1;return [nx/n,ny/n]}
+function path(kind,ang){let x=B.l+.018,y=.52,dx=Math.cos(ang),dy=Math.sin(ang);const points=[[x,y]],step=.0018;let bounces=0;
+for(let i=0;i<(kind==='gyroid'?1450:6000);i++){
+ let nx=x+step*dx,ny=y+step*dy;
+ if(signedDistance(nx,ny,kind)<0){let a=normal(nx,ny,kind),dot=dx*a[0]+dy*a[1];dx-=2*dot*a[0];dy-=2*dot*a[1];let n=Math.hypot(dx,dy);dx/=n;dy/=n;bounces++;if(bounces>26&&kind!=='gyroid')break;nx=x+step*dx;ny=y+step*dy;
+ if(signedDistance(nx,ny,kind)<0){x+=a[0]*.003;y+=a[1]*.003;if(kind==='gyroid' && i%3===0)points.push([x,y]);continue;}
+ }
+ x=nx;y=ny;
+ if(i%3===0)points.push([x,y]);
+ if(x<B.l+.005 && dx<0 && kind!=='gyroid')break;
+ }
+ return points;
+}
+function make(p){const angles=[-.78,-.37,0,.37,.78];p.rays=angles.map(a=>path(p.kind,a));p.crossings=[]}
+function resize(p){const b=p.canvas.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);p.W=Math.max(1,b.width);p.H=Math.max(1,b.height);p.canvas.width=Math.round(p.W*dpr);p.canvas.height=Math.round(p.H*dpr);p.ctx.setTransform(dpr,0,0,dpr,0,0);draw(p)}
+function background(p){const c=p.ctx,w=p.W,h=p.H;c.clearRect(0,0,w,h);c.fillStyle='#eee7db';c.fillRect(0,0,w,h);
+c.beginPath();if(p.kind==='wave'){c.moveTo(B.l*w,gtop(B.l)*h);for(let i=1;i<=360;i++){let x=B.l+(B.r-B.l)*i/360;c.lineTo(x*w,gtop(x)*h)}for(let i=0;i<=320;i++){let y=B.t+(B.b-B.t)*i/320;c.lineTo(gback(y)*w,y*h)}for(let i=360;i>=0;i--){let x=B.l+(B.r-B.l)*i/360;c.lineTo(x*w,gbottom(x)*h)}c.closePath()}else c.rect(B.l*w,B.t*h,(B.r-B.l)*w,(B.b-B.t)*h);
+c.fillStyle='#fdfaf3';c.fill();c.strokeStyle='#8c6748';c.lineWidth=2.4;c.stroke();
+if(p.kind==='gyroid'){c.save();c.beginPath();c.rect(B.l*w,B.t*h,(B.r-B.l)*w,(B.b-B.t)*h);c.clip();const res=1.55;for(let y=h*.19;y<h*.85;y+=res)for(let x=w*.3;x<w*.90;x+=res){if(Math.abs(gyroidValue(x/w,y/h))>.64){c.fillStyle='#b8a78c';c.fillRect(x,y,res+1,res+1)}}c.restore()}
+const x=B.l*w,y=.52*h;c.strokeStyle='#594334';c.lineWidth=4;c.beginPath();c.moveTo(x,y-.07*h);c.lineTo(x,y+.07*h);c.stroke();c.fillStyle='#594334';c.beginPath();c.moveTo(x+.004*w,y-.044*h);c.lineTo(x+.046*w,y-.072*h);c.lineTo(x+.046*w,y+.072*h);c.lineTo(x+.004*w,y+.044*h);c.closePath();c.fill();c.fillStyle='#ab8157';c.beginPath();c.arc(x+.053*w,y,.014*h,0,2*PI);c.fill();c.font=`${Math.max(9,w*.026)}px Arial`;c.fillStyle='#847567';c.textAlign='left';c.fillText('DRIVER',x+6,y-.092*h);
+}
+function draw(p){const c=p.ctx,w=p.W,h=p.H;background(p);c.save();c.beginPath();c.rect(B.l*w,B.t*h,(B.r-B.l)*w,(B.b-B.t)*h);c.clip();
+// Five traced paths, progressively revealed by the range slider. Full track is not drawn.
+let pct=p.progress/100;
+p.rays.forEach((pts,j)=>{if(pts.length<2)return;let count=Math.min(pts.length-1,Math.floor(pct*(pts.length-1)));if(count<1)return;
+ c.beginPath();c.moveTo(pts[0][0]*w,pts[0][1]*h);for(let i=1;i<=count;i++)c.lineTo(pts[i][0]*w,pts[i][1]*h);
+ c.lineWidth=Math.max(1.7,w*.006);c.lineJoin='round';c.lineCap='round';c.strokeStyle=['#347d88','#4c929b','#3a8690','#589aa0','#2b7480'][j];c.globalAlpha=.87;c.stroke();c.globalAlpha=1;
+ const head=pts[count];c.beginPath();c.arc(head[0]*w,head[1]*h,Math.max(2.4,w*.007),0,2*PI);c.fillStyle='#276c77';c.fill();
+ });
+// Highlight ONLY simultaneous proximity between moving wavefront tips.
+// A previously drawn path cannot trigger a highlight. No new wave shapes or directions.
+const heads=p.rays.map(pts=>pts[Math.min(pts.length-1,Math.floor(pct*(pts.length-1)))]);
+if(pct>.10){
+  for(let a=0;a<heads.length;a++)for(let b=a+1;b<heads.length;b++){
+    const A=heads[a],D=heads[b];if(!A||!D)continue;
+    // Contact threshold is intentionally tight and scales with the displayed graphic.
+    const distance=Math.hypot((A[0]-D[0])*w,(A[1]-D[1])*h);
+    const threshold=Math.max(9,Math.min(w,h)*.029);
+    if(distance>threshold)continue;
+    const x=(A[0]+D[0])*w*.5,y=(A[1]+D[1])*h*.5;
+    const r=Math.max(7,Math.min(w,h)*.026);
+    const grad=c.createRadialGradient(x,y,0,x,y,r);
+    grad.addColorStop(0,'rgba(187,75,70,.95)');grad.addColorStop(.4,'rgba(187,75,70,.65)');grad.addColorStop(1,'rgba(187,75,70,0)');
+    c.fillStyle=grad;c.beginPath();c.arc(x,y,r,0,2*PI);c.fill();
+  }
+}
+c.restore();}
+let raf=0;function frame(ts){let any=false;for(const p of panels){if(p.playing){any=true;const dt=Math.min(60,ts-(p.last||ts));p.last=ts;p.progress+=dt*.018;if(p.progress>=100){p.progress=100;p.playing=false;p.play.textContent='Play'}p.slider.value=Math.round(p.progress);p.out.textContent=Math.round(p.progress)+'%';draw(p)}}if(any)raf=requestAnimationFrame(frame);else raf=0}
+function ensureLoop(){if(!raf){panels.forEach(p=>p.last=0);raf=requestAnimationFrame(frame)}}
+for(const p of panels){make(p);p.slider.addEventListener('input',()=>{p.progress=Number(p.slider.value);p.out.textContent=p.progress+'%';draw(p)});p.play.addEventListener('click',()=>{if(p.progress>=100)p.progress=0;p.playing=!p.playing;p.play.textContent=p.playing?'Pause':'Play';if(p.playing)ensureLoop()});p.el.querySelector('.reset').addEventListener('click',()=>{p.playing=false;p.progress=0;p.slider.value=0;p.out.textContent='0%';p.play.textContent='Play';draw(p)})}
+window.addEventListener('resize',()=>panels.forEach(resize));panels.forEach(resize);
+})();
+</script></body></html>
