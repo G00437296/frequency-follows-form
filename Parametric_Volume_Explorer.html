@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parametric Volume Explorer | Frequency Follows Form</title>
+<style>
+:root{--ivory:#f6f1e7;--paper:#fffdf8;--brown:#594334;--walnut:#8c6748;--line:#d6c9b8;--muted:#847567;--rust:#bb4b46;--teal:#458d92}*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--brown);font-family:Georgia,'Times New Roman',serif}header{border-bottom:1px solid var(--line);padding:24px max(5vw,20px)}.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--walnut)}h1{font-size:clamp(34px,5vw,60px);font-weight:normal;letter-spacing:-.03em;margin:12px 0 7px}main{max-width:1050px;margin:auto;padding:28px 20px 34px}.panel{background:var(--paper);border:1px solid var(--line);min-width:0}.panel-top{padding:21px 19px 13px}.index{font:700 10px Arial,sans-serif;color:var(--walnut);letter-spacing:.2em}.panel h2{font-size:clamp(22px,2.2vw,29px);font-weight:normal;margin:9px 0 6px}.caption{font:12px/1.5 Arial,sans-serif;color:var(--muted);margin:0}.readout{display:flex;align-items:baseline;justify-content:space-between;font:700 11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}.value{font:normal 27px Georgia,serif;color:var(--walnut);white-space:nowrap}button{background:transparent;border:1px solid var(--walnut);border-radius:0;color:var(--brown);font:700 10px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:12px 13px;cursor:pointer;min-height:42px}button:hover,button:focus-visible,button[aria-pressed=true]{background:var(--brown);color:var(--paper)}button:disabled{opacity:.42;cursor:default}button:disabled:hover{background:transparent;color:var(--brown)}.targets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;padding:0 12px 12px}.draw{position:relative;background:#eee7db;border:1px solid #e6d9c8;height:530px;min-width:0;overflow:hidden}.draw canvas{display:block;width:100%;height:100%}.tag{position:absolute;top:10px;left:11px;font:700 9px Arial,sans-serif;letter-spacing:.15em;color:var(--brown);opacity:.8;pointer-events:none}.side{padding:10px 8px 0;min-width:0}.metric{padding:11px 0;border-bottom:1px solid var(--line);display:flex;align-items:baseline;justify-content:space-between;gap:8px}.metric span:first-child{font:700 10px/1.4 Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.metric.primary .value{font-size:35px;color:var(--brown)}.metric .small{font-size:20px}.delta{color:var(--rust)}.delta.good{color:var(--teal)}.status{margin-top:19px;min-height:102px}.status h3{font-size:23px;font-weight:normal;margin:8px 0 6px}.track{height:3px;background:var(--line);margin:15px 0 8px}.track>div{height:100%;background:var(--walnut);width:0}.buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}.buttons button{flex:1}.note{border-top:1px solid var(--line);padding:14px 19px 18px;font:11px/1.6 Arial,sans-serif;color:var(--muted)}footer{font:10px Arial,sans-serif;letter-spacing:.15em;color:var(--muted);padding:0 20px 28px;text-align:right}.legend{display:flex;flex-wrap:wrap;gap:16px;margin:9px 0 0;font:10px Arial,sans-serif;color:var(--muted)}.swatch{display:inline-block;width:15px;height:9px;background:#d6c5a9;border:1px solid #a48d72;vertical-align:middle;margin-right:5px}.swatch.cap{background:#f9f4e9}.swatch.cut{background:#7f6d58}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:760px){main{padding:18px 12px 24px}.workspace{grid-template-columns:1fr;gap:12px}.draw{height:clamp(330px,105vw,480px)}.side{padding:0 7px 8px}.status{min-height:80px}.targets{grid-template-columns:repeat(3,minmax(0,1fr))}.metric.primary .value{font-size:30px}.panel-top{padding:17px 19px 14px}}@media(max-width:360px){.targets{grid-template-columns:repeat(2,minmax(0,1fr))}.metric .value{font-size:24px}.metric .small{font-size:18px}}
+</style></head>
+<body><header><div class="eyebrow">Frequency Follows Form · Interactive Demonstration</div><h1>Parametric Volume Explorer</h1></header>
+<main><section class="panel"><div class="panel-top"><span class="index">NET INTERNAL AIR VOLUME</span><h2>Target volume</h2><p class="caption">Select a volume to watch the solid extrude, apply the repeating texture and recalculate its net volume.</p><div class="targets" aria-label="Select target volume"><button data-volume="10">10 L</button><button data-volume="15">15 L</button><button data-volume="16.5" aria-pressed="true">16.5 L</button><button data-volume="20">20 L</button><button data-volume="22.3">22.3 L</button></div></div>
+<div class="workspace"><div><div class="draw"><span class="tag">AXONOMETRIC VIEW · AIR VOLUME SOLID</span><canvas id="model" role="img" aria-label="Three-dimensional solid with repeated recessed surface texture and a smooth top cap. The base is fixed as the extrusion height changes."></canvas></div><div class="legend"><span><i class="swatch"></i>Air-volume solid</span><span><i class="swatch cut"></i>Patterned recesses</span><span><i class="swatch cap"></i>Unpatterned remainder</span></div></div>
+<div class="side"><div class="metric"><span>Target volume</span><output id="target" class="value">16.50 L</output></div><div class="metric primary"><span>Net volume</span><output id="net" class="value">16.50 L</output></div><div class="metric"><span>Volume error</span><output id="error" class="value small delta good">0.00 L</output></div><div class="metric"><span>Extrusion height</span><output id="height" class="value small">333.5 mm</output></div><div class="metric"><span>Complete pattern rows</span><output id="rows" class="value small">27</output></div><div class="metric"><span>Unpatterned remainder</span><output id="cap" class="value small">9.5 mm</output></div><div class="status" aria-live="polite"><div class="index" id="phase">TARGET REACHED</div><h3 id="stage">Volume established</h3><p class="caption" id="description">The final partial layer remains unpatterned to achieve the target.</p></div><div class="track" aria-hidden="true"><div id="progress"></div></div><p class="caption" id="count">Complete · tolerance ±0.01 L</p><div class="buttons"><button id="replay">Replay</button><button id="pause" disabled>Pause</button><button id="step" disabled>Next step</button></div></div></div>
+<div class="note">Illustrative parametric model · Fixed cross-section and pattern pitch; the number of complete rows changes with extrusion height. Dimensions and texture are representative, not the original Inventor CAD model. Net volume = gross extrusion − patterned cut volume.</div></section></main><footer>FREQUENCY FOLLOWS FORM</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const c=$('model'),ctx=c.getContext('2d');
+const W=250,D=220,A=W*D,P=12,CUT_H=10.4,M=14,F=.66,DEPTH=12;
+const CUT=2*DEPTH*CUT_H*F*(W+D-4*M),TOL=10000;
+const rowCount=h=>Math.max(0,Math.floor((h+1e-8)/P));
+const volume=(h,r=rowCount(h))=>A*h-CUT*r;
+const exactHeight=t=>{const n=Math.floor(t/(A*P-CUT));return (t+CUT*n)/A};
+const liters=v=>(v/1e6).toFixed(2)+' L';
+const smooth=x=>x*x*(3-2*x);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let target=16.5,model={h:exactHeight(target*1e6),rows:rowCount(exactHeight(target*1e6))},vw=1,vh=1;
+let stages=[],index=0,active=false,paused=false,raf=0,startTime=null,elapsed=0,from={...model};
+function plan(t){
+ const goal=t*1e6,plain=goal/A,initialRows=rowCount(plain),out=[];
+ const push=(h,rows,name,heading,description,duration=700,hold=500)=>out.push({h,rows,name,heading,description,duration,hold});
+ push(0,0,'01 / RESET','Start from the base','The width and depth remain fixed.',350,200);
+ push(plain,0,'02 / EXTRUDE','Create the initial solid','Calculate the extrusion height from the target volume before applying the texture.',1150,600);
+ push(plain,initialRows,'03 / PATTERN','Apply the texture','Repeat the cut profile through each complete layer. The removed material reduces the net volume.',1150,750);
+ let low=plain,high=goal/(A-CUT/P)+P*3;
+ while(volume(high)<goal)high+=P;
+ push(high,rowCount(high),'04 / RECALCULATE','Increase the height','The net volume is below target. Grow the extrusion and add complete pattern rows.',1100,650);
+ // Bracket and bisect the actual calculated volume (which jumps at full row boundaries).
+ let last=high,iter=0;
+ while(iter<18){
+  const mid=(low+high)/2,net=volume(mid),err=net-goal;
+  if(Math.abs(err)<=TOL){
+   push(mid,rowCount(mid),'05 / CONVERGE','Fine adjustment','Refine the remaining unpatterned extrusion within the volume tolerance.',650,350);
+   last=mid;break;
+  }
+  const grow=mid>last;
+  push(mid,rowCount(mid),'05 / RECALCULATE · '+(iter+2),grow?'Increase the height':'Reduce the height',grow?'The previous volume was too low. Extend the solid and update the pattern.':'The previous volume was too high. Shorten the solid and remove any rows that no longer fit.',Math.max(250,730-iter*75),Math.max(130,470-iter*42));
+  if(err>0)high=mid;else low=mid;
+  last=mid;iter++;
+ }
+ // Use the nearest exact solution in the same complete-row interval if possible.
+ let n=rowCount(last),h=(goal+CUT*n)/A;
+ if(rowCount(h)!==n)h=exactHeight(goal);
+ push(h,rowCount(h),'TARGET REACHED','Volume established','The final partial layer remains unpatterned. The calculated net volume matches the selected target.',550,0);
+ return out;
+}
+function polygon(points,fill,stroke='#9b8871',width=.65){ctx.beginPath();for(let i=0;i<points.length;i++){const [x,y]=points[i];i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=width;ctx.strokeStyle=stroke;ctx.stroke()}}
+function line(a,b,colour,width=1,dash=[]){ctx.save();ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.restore()}
+function render(){
+ const w=vw,h=vh;ctx.clearRect(0,0,w,h);
+ // Fixed scale and origin: the base never moves while the top rises/falls.
+ const s=Math.min((w-58)/(.86*W+.56*D+72),(h-48)/(520+.22*W+.29*D));
+ const originX=w/2-(.86*W-.56*D)*s/2-9,originY=h-23;
+ const pr=(x,y,z)=>[originX+s*(.86*x-.56*y),originY-s*(.22*x+.29*y+z)];
+ const z=Math.max(.08,model.h),r=Math.min(rowCount(z),Math.max(0,model.rows));
+ // Ground guide and shadow.
+ let ground=[pr(0,0,0),pr(W,0,0),pr(W,D,0),pr(0,D,0)];
+ polygon(ground,'#d7caba','#b4a18c',.7);
+ polygon([pr(0,0,0),pr(0,D,0),pr(0,D,z),pr(0,0,z)],'#c6b59b','#82705b',.9);
+ polygon([pr(0,0,0),pr(W,0,0),pr(W,0,z),pr(0,0,z)],'#e0d0b4','#82705b',.9);
+ // Each visible recess is a real projected inset with its own inner face and side reveals.
+ function face(length,cols,map,left){
+  const pitch=(length-2*M)/cols;
+  for(let j=0;j<r;j++){
+   const zz=j*P+.8,zt=zz+CUT_H;
+   for(let i=0;i<cols;i++){
+    const u=M+(i+(1-F)/2)*pitch,v=u+F*pitch;
+    const a=map(u,0,zz),b=map(v,0,zz),cc=map(v,0,zt),d=map(u,0,zt);
+    const ia=map(u,DEPTH,zz),ib=map(v,DEPTH,zz),ic=map(v,DEPTH,zt),id=map(u,DEPTH,zt);
+    // Clip the projected interior to the opening: the recess never protrudes out of the texture.
+    ctx.save();ctx.beginPath();[a,b,cc,d].forEach((p,k)=>k?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.clip();
+    polygon([a,b,cc,d],left?'#73614e':'#8c7961',null);
+    polygon([ia,ib,ic,id],left?'#a48e74':'#b39d80',null);
+    polygon([a,b,ib,ia],left?'#d1c0a3':'#e6d7bd',null);
+    polygon([d,cc,ic,id],'#796750',null);
+    polygon([a,d,id,ia],left?'#b19b7d':'#c3ab8b',null);
+    polygon([b,cc,ic,ib],left?'#695847':'#857057',null);
+    ctx.restore();ctx.beginPath();[a,b,cc,d].forEach((p,k)=>k?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.strokeStyle='rgba(87,68,49,.55)';ctx.lineWidth=.55;ctx.stroke();
+   }
+   line(map(M,0,(j+1)*P),map(length-M,0,(j+1)*P),'rgba(126,105,82,.35)',.55);
+  }
+  if(r>0&&z>r*P+.02){polygon([map(0,0,r*P),map(length,0,r*P),map(length,0,z),map(0,0,z)],left?'#dccdb4':'#f0e5d0','#9b8871',.65);}
+ }
+ face(D,12,(u,v,z)=>pr(v,u,z),true);
+ face(W,14,(u,v,z)=>pr(u,v,z),false);
+ polygon([pr(0,0,z),pr(W,0,z),pr(W,D,z),pr(0,D,z)],'#f9f4e9','#82705b',.9);
+ // Dimension line for actual height, with a guide at the join between cap and patterned portion.
+ const b=pr(W,0,0),top=pr(W,0,z),dx=17;
+ const a2=[b[0]+dx,b[1]],b2=[top[0]+dx,top[1]];
+ line(b,a2,'#9b8871',.8);line(top,b2,'#9b8871',.8);line(a2,b2,'#8c6748',1);line([a2[0]-3,a2[1]+3],[a2[0]+3,a2[1]-3],'#8c6748');line([b2[0]-3,b2[1]+3],[b2[0]+3,b2[1]-3],'#8c6748');
+ if(r>0&&z>r*P+.1){const p=pr(W,0,r*P);line(p,[p[0]+dx,p[1]],'#9b8871',.8,[2,2]);}
+}
+function resize(){const b=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);vw=Math.max(1,b.width);vh=Math.max(1,b.height);c.width=Math.round(vw*dpr);c.height=Math.round(vh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);render()}
+function readouts(){
+ const net=volume(model.h,model.rows),err=net-target*1e6;
+ $('target').textContent=target.toFixed(2)+' L';$('net').textContent=liters(net);
+ $('error').textContent=(Math.abs(err)<5000?'':err>0?'+':'−')+liters(Math.abs(err));
+ $('error').classList.toggle('good',Math.abs(err)<=TOL);
+ $('height').textContent=model.h.toFixed(1)+' mm';$('rows').textContent=model.rows;
+ $('cap').textContent=Math.max(0,model.h-model.rows*P).toFixed(1)+' mm';render();
+}
+function updateButtons(){ $('pause').disabled=!active;$('step').disabled=!active;$('pause').textContent=paused?'Resume':'Pause';}
+function stageLabel(){const s=stages[index];$('phase').textContent=s.name;$('stage').textContent=s.heading;$('description').textContent=s.description;$('count').textContent=(index+1)+' of '+stages.length+' steps · tolerance ±0.01 L';}
+function begin(i){index=i;from={...model};startTime=null;elapsed=0;stageLabel();}
+function finish(){active=false;paused=false;cancelAnimationFrame(raf);raf=0;$('progress').style.width='100%';$('count').textContent='Complete · tolerance ±0.01 L';updateButtons();}
+function frame(ts){
+ if(!active||paused)return;
+ if(startTime===null)startTime=ts-elapsed;
+ elapsed=ts-startTime;
+ const st=stages[index],p=Math.min(1,elapsed/st.duration),f=reduced?(p===1?1:0):smooth(p);
+ model.h=from.h+(st.h-from.h)*f;
+ if(st.name.startsWith('03'))model.rows=Math.min(rowCount(model.h),Math.round(from.rows+(st.rows-from.rows)*f));
+ else if(st.rows===0)model.rows=Math.min(rowCount(model.h),Math.round(from.rows*(1-f)));
+ else model.rows=rowCount(model.h);
+ if(p===1)model={h:st.h,rows:st.rows};
+ readouts();$('progress').style.width=((index+p)/stages.length*100)+'%';
+ if(elapsed>=st.duration+st.hold){if(index===stages.length-1){finish();return}begin(index+1)}
+ raf=requestAnimationFrame(frame);
+}
+function run(t){
+ cancelAnimationFrame(raf);target=t;stages=plan(t);active=true;paused=false;
+ document.querySelectorAll('[data-volume]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.volume)===target)));
+ begin(0);updateButtons();raf=requestAnimationFrame(frame);
+}
+document.querySelectorAll('[data-volume]').forEach(b=>b.addEventListener('click',()=>run(Number(b.dataset.volume))));
+$('replay').addEventListener('click',()=>run(target));
+$('pause').addEventListener('click',()=>{if(!active)return;paused=!paused;cancelAnimationFrame(raf);if(!paused){startTime=null;raf=requestAnimationFrame(frame)}updateButtons()});
+$('step').addEventListener('click',()=>{if(!active)return;cancelAnimationFrame(raf);const st=stages[index];model={h:st.h,rows:st.rows};readouts();$('progress').style.width=((index+1)/stages.length*100)+'%';if(index===stages.length-1){finish();return}begin(index+1);paused=true;updateButtons()});
+new ResizeObserver(resize).observe(c);resize();readouts();
+</script></body></html>
